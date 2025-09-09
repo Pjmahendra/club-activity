@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Typing Speed Test</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+	<div class="app-container">
+		<header class="app-header">
+			<h1>Typing Speed Test</h1>
+			<p class="subtitle">Measure your WPM, accuracy, and consistency</p>
+		</header>
+
+		<section class="controls">
+			<div class="control-row">
+				<label for="textSet">Text</label>
+				<select id="textSet" aria-label="Select practice text">
+					<option value="random" selected>Random quote</option>
+					<option value="pangram">Pangrams</option>
+					<option value="code">Code-like text</option>
+				</select>
+				<label for="duration">Duration</label>
+				<select id="duration" aria-label="Select test duration">
+					<option value="30">30s</option>
+					<option value="60" selected>60s</option>
+					<option value="120">120s</option>
+				</select>
+				<label class="toggle"><input type="checkbox" id="wordsOnly"> Words only</label>
+				<button id="startBtn" class="primary">Start</button>
+				<button id="resetBtn" class="ghost" disabled>Reset</button>
+			</div>
+		</section>
+
+		<section class="test-area">
+			<div id="quote" class="quote" aria-live="polite"></div>
+			<textarea id="input" class="input" placeholder="Start typing here..." rows="3" disabled aria-label="Typing area"></textarea>
+		</section>
+
+		<section class="stats">
+			<div class="stat">
+				<div class="stat-label">Time</div>
+				<div class="stat-value" id="time">60</div>
+			</div>
+			<div class="stat">
+				<div class="stat-label">WPM</div>
+				<div class="stat-value" id="wpm">0</div>
+			</div>
+			<div class="stat">
+				<div class="stat-label">CPM</div>
+				<div class="stat-value" id="cpm">0</div>
+			</div>
+			<div class="stat">
+				<div class="stat-label">Accuracy</div>
+				<div class="stat-value" id="accuracy">100%</div>
+			</div>
+			<div class="stat">
+				<div class="stat-label">Errors</div>
+				<div class="stat-value" id="errors">0</div>
+			</div>
+		</section>
+
+		<section class="performance" aria-live="polite">
+			<div class="rating" id="rating">Press Start to begin</div>
+			<div class="progress">
+				<div class="bar" id="progressBar" style="width:0%"></div>
+			</div>
+		</section>
+
+		<section class="history">
+			<div class="history-header">
+				<h2>History</h2>
+				<button id="clearHistory" class="ghost">Clear</button>
+			</div>
+			<ul id="historyList" class="history-list"></ul>
+		</section>
+
+		<footer class="footer">
+			<p>Tip: The timer starts when you type your first character.</p>
+		</footer>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+</html>
